@@ -7,7 +7,7 @@ such as gov.br. Each script uses [Distrobox](https://distrobox.it) to create a
 container box with the certificate's driver and its own Firefox, so the
 driver isn't installed on the host.
 
-Once set up, it integrates cleanly with the rest of your system. Daily use is seamless, though a dedicated browser available in the usual application menu -
+Once set up, it integrates cleanly with the rest of the system. Daily use is seamless, though a dedicated browser available in the usual application menu -
 "**Firefox (on safesign)"** - for sites that ask for a certificate.
 
 
