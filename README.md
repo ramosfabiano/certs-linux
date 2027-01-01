@@ -9,14 +9,14 @@ driver isn't installed on the host.
 
 The scripts ask before changing anything and are safe to run again. Read the
 tutorial first: it says what was tested, what wasn't, and how to do the same
-steps by hand.
+steps by hand. Run them as your normal user, without `sudo`.
 
 
 ## A3 token (GD StarSign / SafeSign)
 
 For a certificate stored on a USB token. **Works:** tested with a real token.
 
-`./safesign-setup.sh`
+`bash -c "$(wget -qO- https://raw.githubusercontent.com/ramosfabiano/certs-linux/main/safesign-setup.sh)"`
 
 Tutorial: [safesign-distrobox-tutorial.md](safesign-distrobox-tutorial.md)
 
@@ -26,6 +26,6 @@ Tutorial: [safesign-distrobox-tutorial.md](safesign-distrobox-tutorial.md)
 For a certificate stored in Soluti's cloud. **Not proven yet:** it installs, but
 was never tested with a Bird ID account.
 
-`./birdid-setup.sh`
+`bash -c "$(wget -qO- https://raw.githubusercontent.com/ramosfabiano/certs-linux/main/birdid-setup.sh)"`
 
 Tutorial: [birdid-distrobox-tutorial.md](birdid-distrobox-tutorial.md)

@@ -34,6 +34,10 @@ BOX=safesign
 IMAGE=docker.io/library/ubuntu:26.04
 LIB=/usr/lib/libaetpkss.so  # SafeSign's library, inside the box
 STATE="$HOME/.local/share/safesign-setup"  # this script's own files
+# How to run this script again. There is no file if it was run with wget.
+SELF=$0
+# shellcheck disable=SC2016  # printed for the user to run, not expanded here
+[[ -f $0 ]] || SELF='bash -c "$(wget -qO- https://raw.githubusercontent.com/ramosfabiano/certs-linux/main/safesign-setup.sh)" safesign-setup.sh'
 
 # --- Small helpers -----------------------------------------------------------
 say()     { printf '\n==> %s\n' "$*"; }
@@ -259,7 +263,7 @@ setup_box
 cat <<EOF
 
 Done. Next:
-  1. Plug the token in and run: $0 check
+  1. Plug the token in and run: $SELF check
   2. Open "Firefox (on $BOX)" from your host menu. SafeSign is already loaded.
 
 Update the box regularly: distrobox upgrade $BOX
