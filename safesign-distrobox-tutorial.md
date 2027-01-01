@@ -1,13 +1,14 @@
 # A3 token (GD StarSign CUT / SafeSign) on Linux with Distrobox
 
 > [!NOTE]
-> **This setup works with a real token.** A GD StarSign token with a valid A3 certificate was used to log in to gov.br from the box's Firefox. Signing documents hasn't been tested yet.
+> **This setup works with a real token.** A GD StarSign token with a valid A3 certificate was used to log in to gov.br from the box's Firefox and to sign a PDF with Okular.
 >
 > **Tested with a real token (January 2027, on Debian 13 with GNOME 48):**
 >
 > - The script creates the box and installs SafeSign 4.7.0 and Firefox ESR 153.
 > - All the steps of `./safesign-setup.sh check` pass, from the USB port to the driver.
 > - Firefox loads SafeSign by itself, asks for the PIN and logs in to gov.br.
+> - Okular, in the same box, signs a PDF with the token, and the government's validator ([validar.iti.gov.br](https://validar.iti.gov.br)) accepts the signature.
 >
 > **Tested without a real token:**
 >
@@ -15,7 +16,7 @@
 >
 > **Not tested:**
 >
-> - Signing documents.
+> - Other signing programs, such as Web PKI or Assinador Serpro.
 > - Logging in to sites other than gov.br.
 > - Issuing or renewing a certificate, or changing the PIN.
 > - A real token on Fedora or Ubuntu, or other token models.
@@ -151,6 +152,37 @@ distrobox enter safesign -- p11-kit list-tokens --provider=/usr/lib/libaetpkss.s
 
 Then try a site that asks for a certificate, such as the gov.br login. Seeing the token isn't enough: only a real login proves that signing works.
 
+## 5. Sign a PDF (optional)
+
+The script doesn't do this step. Firefox can't sign PDFs with a certificate, but Okular can. It is a large install, all inside the box:
+
+```bash
+distrobox enter safesign -- sudo apt install okular
+```
+
+Close the box's Firefox, plug in the token and open a PDF. Use an unimportant one the first time:
+
+```bash
+distrobox enter safesign -- okular ~/test.pdf
+```
+
+Show Okular where the token is. This is only needed once:
+
+1. Go to **Settings → Configure Backends → PDF**. If there is a **Signature backend** option, choose **NSS**.
+2. Under **Certificate Database**, choose **Custom** and enter this path, with your own username:
+
+```text
+/home/YOUR-USERNAME/.local/share/safesign-setup/firefox-profile
+```
+
+3. Click **OK**, then close and reopen Okular.
+
+To sign, go to **Tools → Digitally Sign**, draw a rectangle for the signature, choose your certificate, type the PIN and save a new file. If it says the PIN is wrong, stop: a few wrong attempts lock the token.
+
+The signatures panel should say the signature is valid. A warning that the certificate's issuer is unknown or untrusted is expected.
+
+To check a signed file, upload it to the government's validator, [validar.iti.gov.br](https://validar.iti.gov.br). It accepted a file signed this way. Some organizations may still ask for a specific signature format or program, so check their rules first.
+
 ## Troubleshooting
 
 - **No token on USB:** try another port, without a hub. `lsusb` should list vendor `1059`.
@@ -180,7 +212,7 @@ sudo systemctl mask pcscd.socket pcscd.service
 
 ## Scope
 
-This covers certificate access in the box's Firefox only. Signing programs that some sites ask for, such as Web PKI, need their own setup, which is easiest in the same box. When one asks for the driver's file, it is `/usr/lib/libaetpkss.so`.
+This covers logging in with the box's Firefox and signing PDFs with Okular. Signing programs that some sites ask for, such as Web PKI, need their own setup, which is easiest in the same box. When one asks for the driver's file, it is `/usr/lib/libaetpkss.so`.
 
 ## References
 
