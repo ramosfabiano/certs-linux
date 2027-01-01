@@ -143,7 +143,7 @@ This browser doesn't update with your host. Update it regularly with `distrobox 
 
 With the token plugged in, run `./safesign-setup.sh check`. It follows the path from the USB port to the driver and stops at the first problem.
 
-By hand, this should list your token:
+By hand, this should list your token. The output shows your name and the token's serial number, so remove them before sharing it:
 
 ```bash
 distrobox enter safesign -- p11-kit list-tokens --provider=/usr/lib/libaetpkss.so pkcs11:

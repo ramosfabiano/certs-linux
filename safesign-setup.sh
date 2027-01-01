@@ -209,7 +209,8 @@ check() {
   tokens=$(in_box p11-kit list-tokens --provider="$LIB" pkcs11: 2>/dev/null || true)
   [[ $tokens == *token:* ]] || die "SafeSign does not see the token. Unplug it, plug it in and try again.
 Then see: journalctl -u pcscd -e"
-  printf 'ok  SafeSign sees the token:\n%s\n' "$tokens"
+  # Do not print $tokens: it has the owner's name and the token's serial number.
+  echo "ok  SafeSign sees the token"
 }
 
 # --- Tutorial: Remove --------------------------------------------------------
