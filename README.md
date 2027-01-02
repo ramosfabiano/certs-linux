@@ -13,7 +13,8 @@ Once set up, it integrates cleanly with the rest of the system. Daily use is sea
 
 ## A3 token (GD StarSign / SafeSign)
 
-For a certificate stored on a USB token. **Works:** tested with a real token.
+For a certificate stored on a USB token. **Works:** tested with a real token
+on Debian 13 and Fedora 45.
 
 `bash -c "$(wget -qO- https://raw.githubusercontent.com/ramosfabiano/certs-linux/main/safesign-setup.sh)"`
 

@@ -10,16 +10,14 @@
 > - Firefox loads SafeSign by itself, asks for the PIN and logs in to gov.br.
 > - Okular, in the same box, signs a PDF with the token, and the government's validator ([validar.iti.gov.br](https://validar.iti.gov.br)) accepts the signature.
 >
-> **Tested without a real token:**
->
-> - On a disposable Fedora 45 system, the script runs and SafeSign talks to the card service through a virtual reader.
+> **Also tested with a real token on Fedora 45 (January 2027), with SELinux set to permissive:** it works the same as on Debian.
 >
 > **Not tested:**
 >
 > - Other signing programs, such as Web PKI or Assinador Serpro.
 > - Logging in to sites other than gov.br.
 > - Issuing or renewing a certificate, or changing the PIN.
-> - A real token on Fedora or Ubuntu, or other token models.
+> - A real token on an Ubuntu host, or other token models.
 > - SELinux in enforcing mode.
 
 This tutorial lets you use an A3 certificate stored on a GD StarSign USB token from Firefox. The SafeSign driver and Firefox go in an Ubuntu container box; the host only needs the standard smart card service, Distrobox and Podman.
